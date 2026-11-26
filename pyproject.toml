@@ -1,0 +1,76 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-funding-arb-screener"
+version = "0.1.0"
+description = "MCP server that compares perpetual funding rates on Bybit, Binance, OKX, Bitget and Gate.io, ranks every pair by the cross-venue spread and summarises funding history. No API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "MCP Tools" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "funding-rate",
+    "funding-arbitrage",
+    "perpetual-futures",
+    "bybit",
+    "binance",
+    "okx",
+    "bitget",
+    "gate",
+    "crypto",
+    "arbitrage",
+    "derivatives",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    "mcp>=1.9,<2",
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23"]
+
+[project.urls]
+Homepage = "https://github.com/tordagaz-ops/funding-arb-screener"
+Repository = "https://github.com/tordagaz-ops/funding-arb-screener"
+Issues = "https://github.com/tordagaz-ops/funding-arb-screener/issues"
+
+[project.scripts]
+funding-arb-screener = "mcp_funding_arb.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_funding_arb"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src",
+    "README.md",
+    "README.ru.md",
+    "README.es.md",
+    "LICENSE",
+    "smithery.yaml",
+    "Dockerfile",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: queries the real exchanges (deselect with -m 'not live')",
+    "e2e: spawns the server over stdio and speaks JSON-RPC to it",
+]

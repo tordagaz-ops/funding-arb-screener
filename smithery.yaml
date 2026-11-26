@@ -1,0 +1,21 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    additionalProperties: false
+    properties:
+      MCP_LOCALE:
+        type: string
+        title: Language
+        description: Interface language for tool descriptions and messages.
+        enum: ["en", "es", "ru"]
+        default: "en"
+  commandFunction: |-
+    (config) => ({
+      command: "python",
+      args: ["-m", "mcp_funding_arb"],
+      env: {
+        ...(config.MCP_LOCALE ? { MCP_LOCALE: config.MCP_LOCALE } : {})
+      }
+    })
