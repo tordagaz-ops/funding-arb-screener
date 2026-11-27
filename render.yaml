@@ -1,0 +1,28 @@
+# Render Blueprint for funding-arb-screener.
+#
+# Render reads this file when you create a Blueprint from the repository
+# (Dashboard -> New -> Blueprint). Nothing here is secret: the MCP server needs
+# no API key, so the service is deployable by anyone who can read the repo.
+services:
+  - type: web
+    name: funding-arb-screener
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install .
+    # The package entry point. `MCP_TRANSPORT=http` switches FastMCP from stdio
+    # to Streamable HTTP and the code binds Render's $PORT.
+    startCommand: python -m mcp_funding_arb
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: MCP_TRANSPORT
+        value: http
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      # The public hostname the MCP endpoint answers on. Render also exports
+      # RENDER_EXTERNAL_HOSTNAME (accepted too), this makes the expected name
+      # explicit -- and survives a rename only if both agree.
+      - key: MCP_PUBLIC_HOST
+        value: funding-arb-screener.onrender.com

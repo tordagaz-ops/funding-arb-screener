@@ -105,6 +105,34 @@ A client configuration looks like this:
 
 ---
 
+## Deploy to Render (free)
+
+The repository ships a `render.yaml` Blueprint, so the server runs on a public
+HTTPS URL with no API key, no card and no Docker step.
+
+1. Open the Render dashboard and press **New -> Blueprint**
+   (<https://dashboard.render.com/blueprints>).
+2. Connect GitHub and give Render access to this repository.
+3. Select the repository and press **Apply**. Render reads `render.yaml`:
+   build `pip install .`, start `python -m mcp_funding_arb`, health check `/health`.
+4. When the first build finishes (2-4 minutes), open the URL Render shows:
+   `https://funding-arb-screener.onrender.com`.
+
+That page is the human view of the server: it lists every tool. The MCP endpoint is
+`https://funding-arb-screener.onrender.com/mcp` (Streamable HTTP), so a client entry looks like:
+
+```json
+{"mcpServers": {"funding-arb-screener": {"url": "https://funding-arb-screener.onrender.com/mcp"}}}
+```
+
+`curl https://funding-arb-screener.onrender.com/health` answers with the tool count, which is the
+quickest way to prove the deployment is alive.
+
+Free-plan notes: the instance sleeps after 15 minutes without traffic, so the next
+request takes about 50 seconds; 512 MB is enough for this server. If you rename the
+service or attach a domain, also update `MCP_PUBLIC_HOST` in `render.yaml`, or the
+Host check answers `421`.
+
 ## The four tools
 
 ### `get_funding_rates`
@@ -253,12 +281,12 @@ switch language mid-conversation without touching its parsing.
 ## Tests
 
 ```bash
-pytest                  # everything: 142 tests
+pytest                  # everything: 183 tests
 pytest -m "not live"    # offline only: unit + protocol, no network
 pytest -m live          # only the tests that talk to real exchanges
 ```
 
-The suite has four layers, each with a job:
+The suite has five layers, each with a job:
 
 - **Unit** — funding arithmetic, each venue's wire format, the scan's two-phase
   plumbing, all through `httpx.MockTransport`. No network, no sleep.
@@ -269,6 +297,7 @@ The suite has four layers, each with a job:
   JSON-RPC over stdio, the way a real client does it.
 - **Live** — the five exchanges, marked so a laptop without a connection can
   skip them instead of failing.
+- **Hosting** — `tests/test_hosting.py` takes the port a platform assigns, `/health`, the landing page, and MCP over HTTP.
 
 ## Pricing
 

@@ -109,6 +109,36 @@ Una configuración de cliente se ve así:
 
 ---
 
+## Desplegar en Render (gratis)
+
+El repositorio incluye un Blueprint `render.yaml`, así que el servidor funciona en
+una URL HTTPS pública sin clave de API, sin tarjeta y sin Docker.
+
+1. Abre el panel de Render y pulsa **New -> Blueprint**
+   (<https://dashboard.render.com/blueprints>).
+2. Conecta GitHub y da a Render acceso a este repositorio.
+3. Selecciona el repositorio y pulsa **Apply**. Render lee `render.yaml`:
+   compila con `pip install .`, arranca con `python -m mcp_funding_arb` y comprueba
+   `/health`.
+4. Cuando termine la primera compilación (2-4 minutos), abre la URL que muestra
+   Render: `https://funding-arb-screener.onrender.com`.
+
+Esa página es la vista humana del servidor: enumera todas las herramientas. El
+punto de entrada MCP es `https://funding-arb-screener.onrender.com/mcp` (Streamable HTTP), y una
+entrada de cliente queda así:
+
+```json
+{"mcpServers": {"funding-arb-screener": {"url": "https://funding-arb-screener.onrender.com/mcp"}}}
+```
+
+`curl https://funding-arb-screener.onrender.com/health` responde con el número de herramientas, la
+forma más rápida de comprobar que el despliegue está vivo.
+
+Notas del plan gratuito: la instancia se duerme tras 15 minutos sin tráfico, así que
+la siguiente petición tarda unos 50 segundos; 512 MB son suficientes. Si cambias el
+nombre del servicio o añades un dominio, actualiza también `MCP_PUBLIC_HOST` en
+`render.yaml`, o la comprobación de Host responderá `421`.
+
 ## Las cuatro herramientas
 
 ### `get_funding_rates`
@@ -260,12 +290,12 @@ puede cambiar de idioma a mitad de conversación sin tocar su analizador.
 ## Pruebas
 
 ```bash
-pytest                  # todo: 142 pruebas
+pytest                  # todo: 183 pruebas
 pytest -m "not live"    # solo sin red: unidad + protocolo
 pytest -m live          # solo las que hablan con exchanges reales
 ```
 
-La suite tiene cuatro capas, cada una con su cometido:
+La suite tiene cinco capas, cada una con su cometido:
 
 - **Unidad** — aritmética de financiación, el formato de cada plataforma y la
   fontanería de las dos fases del escaneo, todo con `httpx.MockTransport`. Sin
@@ -277,6 +307,7 @@ La suite tiene cuatro capas, cada una con su cometido:
   JSON-RPC crudo por stdio, tal como lo hace un cliente real.
 - **En vivo** — las cinco plataformas, marcadas para que un portátil sin
   conexión las omita en lugar de fallar.
+- **Alojamiento** — `tests/test_hosting.py` cubre el puerto que asigna la plataforma, `/health`, la página de inicio y MCP por HTTP.
 
 ## Precio
 

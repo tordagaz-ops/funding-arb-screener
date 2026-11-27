@@ -22,7 +22,6 @@ Two implementation rules matter here:
 
 import asyncio
 import math
-import os
 import re
 import time
 from typing import Annotated, Any, Sequence
@@ -41,6 +40,7 @@ from .funding import (
     normalize_symbol,
     spread_from,
 )
+from .hosting import listen_address, serve, transport_from_env
 from .i18n import Locale
 from .venues import (
     VENUE_NAMES,
@@ -330,11 +330,12 @@ def build_server(
     loc = locale or Locale()
     data = market or MarketData(build_venues())
 
+    host, port = listen_address()
     server = FastMCP(
         SERVER_NAME,
         instructions=loc.t("server.instructions"),
-        host=os.getenv("MCP_HOST", "0.0.0.0"),
-        port=_port(),
+        host=host,
+        port=port,
     )
 
     read_only = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
@@ -635,28 +636,14 @@ def _venue_spelling(venue: str, symbol: str) -> str:
     return f"{base}{quote}"
 
 
-def _port() -> int:
-    raw = os.getenv("MCP_PORT", "8000")
-    try:
-        port = int(raw)
-    except (TypeError, ValueError):
-        return 8000
-    return port if 0 < port < 65536 else 8000
-
-
 def _transport() -> str:
     """``MCP_TRANSPORT`` selects stdio (default) or streamable HTTP."""
-    raw = (os.getenv("MCP_TRANSPORT") or "stdio").strip().lower()
-    if raw in ("http", "streamable-http", "streamable_http", "streamablehttp"):
-        return "streamable-http"
-    if raw == "sse":
-        return "sse"
-    return "stdio"
+    return transport_from_env()
 
 
 def main() -> None:
     """Entry point used by ``python -m mcp_funding_arb`` and the console script."""
-    build_server().run(transport=_transport())
+    serve(build_server(), _transport(), name=SERVER_NAME)
 
 
 if __name__ == "__main__":  # pragma: no cover - convenience for ``python server.py``
