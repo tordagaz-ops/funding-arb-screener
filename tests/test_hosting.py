@@ -82,6 +82,14 @@ def test_render_publishes_its_own_hostname():
     assert "funding-arb.onrender.com:10000" in allow
 
 
+def test_hugging_face_publishes_its_own_hostname():
+    # Spaces exports SPACE_HOST inside the container, so the Host check passes
+    # without anyone configuring the space by hand.
+    allow = allowed_hosts({"SPACE_HOST": "someone-funding-arb.hf.space"}, "0.0.0.0", 7860)
+    assert "someone-funding-arb.hf.space" in allow
+    assert "someone-funding-arb.hf.space:7860" in allow
+
+
 def test_a_full_url_and_a_comma_list_both_work():
     allow = allowed_hosts(
         {"MCP_PUBLIC_HOST": "https://bot.example.com/mcp, second.example.com"}, "0.0.0.0", 8000

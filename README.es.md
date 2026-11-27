@@ -290,7 +290,7 @@ puede cambiar de idioma a mitad de conversación sin tocar su analizador.
 ## Pruebas
 
 ```bash
-pytest                  # todo: 183 pruebas
+pytest                  # todo: 184 pruebas
 pytest -m "not live"    # solo sin red: unidad + protocolo
 pytest -m live          # solo las que hablan con exchanges reales
 ```

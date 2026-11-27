@@ -28,10 +28,12 @@ from starlette.responses import HTMLResponse, JSONResponse
 DEFAULT_PORT = 8000
 HTTP_TRANSPORTS = ("sse", "streamable-http")
 # Variables that describe the public hostname of an instance. Render sets
-# ``RENDER_EXTERNAL_HOSTNAME`` itself, so a Render service needs no extra setup.
+# ``RENDER_EXTERNAL_HOSTNAME`` and Hugging Face Spaces sets ``SPACE_HOST``, so
+# both hosts work with no configuration of ours.
 PUBLIC_HOST_VARS = (
     "MCP_PUBLIC_HOST",
     "MCP_ALLOWED_HOSTS",
+    "SPACE_HOST",
     "RENDER_EXTERNAL_HOSTNAME",
     "RENDER_EXTERNAL_URL",
 )

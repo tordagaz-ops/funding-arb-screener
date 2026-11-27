@@ -287,7 +287,7 @@ MCP_LOCALE=es python -m mcp_funding_arb
 ## Тесты
 
 ```bash
-pytest                  # всё: 183 теста
+pytest                  # всё: 184 теста
 pytest -m "not live"    # только без сети: юнит + протокол
 pytest -m live          # только тесты, которые ходят на реальные биржи
 ```

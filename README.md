@@ -281,7 +281,7 @@ switch language mid-conversation without touching its parsing.
 ## Tests
 
 ```bash
-pytest                  # everything: 183 tests
+pytest                  # everything: 184 tests
 pytest -m "not live"    # offline only: unit + protocol, no network
 pytest -m live          # only the tests that talk to real exchanges
 ```
