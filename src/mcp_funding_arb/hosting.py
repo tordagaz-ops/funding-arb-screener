@@ -21,6 +21,7 @@ import os
 from typing import Any, Mapping
 from urllib.parse import urlsplit
 
+import uvicorn
 from mcp.server.transport_security import TransportSecuritySettings
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, JSONResponse
@@ -184,6 +185,15 @@ async def _tool_rows(server: Any) -> list[dict[str, str]]:
     return rows
 
 
+def pricing_note() -> str:
+    """What a call costs on this instance; apps with ``payments.py`` own the text."""
+    try:
+        from . import payments
+    except ImportError:
+        return "free (no pay-per-call on this host)"
+    return payments.pricing_note()
+
+
 def register_pages(server: Any, name: str) -> None:
     """Add ``/health`` and ``/`` to a FastMCP server.
 
@@ -201,7 +211,7 @@ def register_pages(server: Any, name: str) -> None:
             "tools": [row["name"] for row in rows] or None,
             "count": len(rows),
             "endpoint": "/mcp",
-            "pricing": "free (no pay-per-call on this host)",
+            "pricing": pricing_note(),
         })
 
     @server.custom_route("/", methods=["GET"])
@@ -238,4 +248,16 @@ def serve(server: Any, transport: str = "stdio", name: str = "mcp-server") -> No
         allowed_hosts=allowed_hosts(host=host, port=port),
     )
     register_pages(server, name)
+
+    # An app may ship ``payments.py``. When it does and ``X402_PAY_TO`` is set,
+    # every POST (i.e. every tools/call) must carry a valid x402 payment, so the
+    # app is served through that gate instead of FastMCP's own runner.
+    try:
+        from . import payments
+    except ImportError:
+        payments = None
+    if payments is not None and payments.enabled():
+        uvicorn.run(payments.wrap_app(server.streamable_http_app()),
+                    host=host, port=port, log_level="info")
+        return
     server.run(transport)
