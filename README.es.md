@@ -309,11 +309,19 @@ La suite tiene cinco capas, cada una con su cometido:
   conexión las omita en lugar de fallar.
 - **Alojamiento** — `tests/test_hosting.py` cubre el puerto que asigna la plataforma, `/health`, la página de inicio y MCP por HTTP.
 
-## Precio
+## Gratis, y se agradecen las donaciones
 
-Publicado en MCPize como herramienta de pago por llamada. Una sola llamada de
-cribado cubre cinco exchanges y el escaneo completo; se paga una vez por llamada
-MCP, no por cada petición HTTP que el servidor hace en tu nombre.
+Este servidor es gratuito: todas las herramientas se pueden llamar sin pago, sin
+registro y sin clave de API. Si te ahorra tiempo o dinero, puedes enviar una
+donación -- llega directamente al desarrollador, sin plataforma de por medio.
+
+| Red | Activo | Dirección |
+| --- | --- | --- |
+| Base | USDC / ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+| Ethereum | ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+
+Nada en el código depende de las donaciones: sin telemetría, sin comprobación de
+licencia, sin demo que caduque. Todo el código está bajo licencia MIT.
 
 ## Licencia
 

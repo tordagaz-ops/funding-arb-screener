@@ -13,21 +13,5 @@ startCommand:
   args:
   - -m
   - mcp_funding_arb
-pricing:
-  protocol: x402
-  network: base
-  recipient: '0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637'
-  asset: usdc
-  tools:
-  - name: get_funding_rates
-    price: '0.01'
-    description: Current funding rate per venue plus the delta-neutral spread.
-  - name: scan_funding_opportunities
-    price: '0.03'
-    description: Rank pairs by the funding-rate difference between venues.
-  - name: get_funding_history
-    price: '0.02'
-    description: Funding history for one pair on one venue, with statistics.
-  - name: list_venues
-    price: '0.01'
-    description: Which exchanges are wired up, and whether they answer right now.
+# Free to use, no payment required. Donations (USDC or ETH on Base):
+# 0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637

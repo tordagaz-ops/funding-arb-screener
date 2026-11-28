@@ -299,11 +299,19 @@ The suite has five layers, each with a job:
   skip them instead of failing.
 - **Hosting** — `tests/test_hosting.py` takes the port a platform assigns, `/health`, the landing page, and MCP over HTTP.
 
-## Pricing
+## Free, and donations welcome
 
-Published on MCPize as a pay-per-call tool. A single screening call covers five
-exchanges and the whole scan; you pay once per MCP call, not per HTTP request
-the server makes on your behalf.
+This server is free: every tool can be called without payment, registration or
+an API key. If it saves you time or money, you can send a donation -- it goes
+straight to the developer, with no platform in between.
+
+| Network | Asset | Address |
+| --- | --- | --- |
+| Base | USDC / ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+| Ethereum | ETH | `0x832e9e0FC60c35A07cf80846A9eD27aa7cb4F637` |
+
+Nothing in the code is gated on donations: no telemetry, no licence check, no
+expiring demo. The whole source is MIT-licensed.
 
 ## Licence
 
