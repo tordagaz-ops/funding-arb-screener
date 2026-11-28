@@ -28,14 +28,18 @@ from starlette.responses import HTMLResponse, JSONResponse
 DEFAULT_PORT = 8000
 HTTP_TRANSPORTS = ("sse", "streamable-http")
 # Variables that describe the public hostname of an instance. Render sets
-# ``RENDER_EXTERNAL_HOSTNAME`` and Hugging Face Spaces sets ``SPACE_HOST``, so
-# both hosts work with no configuration of ours.
+# ``RENDER_EXTERNAL_HOSTNAME``, Hugging Face Spaces sets ``SPACE_HOST`` and
+# Vercel sets ``VERCEL_URL`` / ``VERCEL_PROJECT_PRODUCTION_URL``, so all three
+# hosts work with no configuration of ours.
 PUBLIC_HOST_VARS = (
     "MCP_PUBLIC_HOST",
     "MCP_ALLOWED_HOSTS",
     "SPACE_HOST",
     "RENDER_EXTERNAL_HOSTNAME",
     "RENDER_EXTERNAL_URL",
+    "VERCEL_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "VERCEL_BRANCH_URL",
 )
 # Hosts that are always legitimate: the platform's own probe and local use.
 LOCAL_HOSTS = ("localhost", "127.0.0.1", "[::1]")
