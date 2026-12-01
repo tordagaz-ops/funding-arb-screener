@@ -1,5 +1,7 @@
 # funding-arb-screener
 
+[![funding-arb-screener MCP server](https://glama.ai/mcp/servers/@tordagaz-ops/funding-arb-screener/badge)](https://glama.ai/mcp/servers/@tordagaz-ops/funding-arb-screener)
+
 **Perpetual-futures funding rates from five exchanges, in one call — with the
 delta-neutral spread, the annualized carry and the break-even time already
 worked out.**
